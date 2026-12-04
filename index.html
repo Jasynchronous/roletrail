@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152c28">
+  <meta name="description" content="A private, free job application tracker. Organize opportunities, keep track of interviews, and remember your next follow-up. No account required.">
+  <title>RoleTrail — Your next move, organized.</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to applications</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="./" aria-label="RoleTrail home"><img src="./icon.svg" width="36" height="36" alt=""><span>RoleTrail<span class="brand-dot">.</span></span></a>
+      <div class="workspace-name"><span class="workspace-icon">Y</span><span>Your workspace<small>One step closer</small></span><span class="local-dot" title="Stored on this device"></span></div>
+      <p class="nav-caption">YOUR JOB SEARCH</p>
+      <nav class="nav-list">
+        <button class="nav-item active" id="nav-all" type="button" aria-current="page"><span class="nav-symbol" aria-hidden="true">▦</span>All applications<span class="nav-count" id="nav-total">0</span></button>
+        <button class="nav-item" id="nav-followups" type="button"><span class="nav-symbol" aria-hidden="true">◷</span>Follow-ups<span class="nav-count" id="nav-due">0</span></button>
+        <button class="nav-item" id="nav-interviews" type="button"><span class="nav-symbol" aria-hidden="true">◇</span>Interviews<span class="nav-count" id="nav-interview-count">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon" aria-hidden="true">⌂</span><strong>Your search. Your data.</strong><p>Saved in this browser. No account, tracking, or cloud sync.</p><button type="button" class="text-button" id="privacy-button">How your data works <span aria-hidden="true">↗</span></button></div>
+        <div class="sidebar-footer"><span class="free-dot"></span> Free & open source <a href="./LICENSE" aria-label="Read the MIT license">MIT ↗</a></div>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="topbar"><span class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Overview</strong></span><span id="save-status" class="save-status" role="status"><span class="save-dot"></span>Saved on this device</span></header>
+      <div class="main-content">
+        <section class="page-heading" aria-labelledby="page-title"><div><p class="eyebrow" id="today-label">YOUR NEXT CHAPTER</p><h1 id="page-title">Make your next move.</h1><p class="page-subtitle">A little structure for a big next step. Keep your search moving.</p></div><button class="button primary" type="button" id="add-application"><span aria-hidden="true">＋</span> New application</button></section>
+        <section class="stats-grid" aria-label="Job search overview">
+          <div class="stat-card"><div class="stat-top"><span>Total applications</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong id="stat-total">0</strong><span class="stat-caption">Every opportunity, in one place</span></div>
+          <div class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon" aria-hidden="true">↗</span></div><strong id="stat-active">0</strong><span class="stat-caption">Applications still in play</span></div>
+          <div class="stat-card"><div class="stat-top"><span>Interviews</span><span class="stat-icon" aria-hidden="true">◇</span></div><strong id="stat-interviews">0</strong><span class="stat-caption">Conversations worth preparing for</span></div>
+          <div class="stat-card accent-card"><div class="stat-top"><span>Follow-ups due</span><span class="stat-icon" aria-hidden="true">◷</span></div><strong id="stat-followups">0</strong><span class="stat-caption" id="followup-caption">You're all caught up</span></div>
+        </section>
+        <div class="backup-notice" id="backup-notice"><span class="notice-icon" aria-hidden="true">↧</span><p><strong>Keep a copy of your progress.</strong> Browser data can be cleared. Export a backup regularly.</p><button type="button" id="notice-export">Export backup <span aria-hidden="true">↗</span></button></div>
+        <section class="pipeline-panel" aria-labelledby="pipeline-title">
+          <div class="panel-heading"><div class="panel-title-wrap"><h2 id="pipeline-title">Your applications</h2><span class="count-pill" id="result-count">0</span></div><div class="data-actions"><button class="button quiet small" id="import-button" type="button"><span aria-hidden="true">↥</span> Import</button><button class="button quiet small" id="export-button" type="button"><span aria-hidden="true">↧</span> Backup</button><button class="button quiet small" id="csv-button" type="button">CSV <span aria-hidden="true">↗</span></button></div></div>
+          <div class="filter-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search applications</span><input id="search" type="search" placeholder="Search company, role, or notes…" autocomplete="off"></label><label><span class="sr-only">Filter by status</span><select id="status-filter"><option value="All">All stages</option><option>Wishlist</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label><label><span class="sr-only">Filter by work arrangement</span><select id="mode-filter"><option value="All">Any workplace</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Unspecified</option></select></label><label><span class="sr-only">Sort applications</span><select id="sort"><option value="updated">Recently updated</option><option value="followUp">Next follow-up</option><option value="company">Company A–Z</option><option value="appliedDate">Application date</option></select></label></div>
+          <div class="view-banner" id="view-banner" hidden><span id="view-description"></span><button class="text-button" id="clear-filters" type="button">Show all applications</button></div>
+          <div class="table-wrap" id="table-wrap" hidden><table><thead><tr><th scope="col">Company & role</th><th scope="col">Stage</th><th scope="col">Workplace</th><th scope="col">Follow-up</th><th scope="col">Applied</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="applications-body"></tbody></table></div>
+          <div class="empty-state" id="empty-state"><div class="empty-illustration" aria-hidden="true"><span class="empty-paper paper-back"></span><span class="empty-paper paper-front"><span></span><span></span><span></span><i>↗</i></span><span class="empty-spark">✦</span></div><h3 id="empty-title">Your next chapter starts here.</h3><p id="empty-description">Save that interesting role. Track your first application.<br>We'll help you keep the details together.</p><div class="empty-actions"><button class="button primary" type="button" id="empty-add">Add your first application <span aria-hidden="true">↗</span></button><button class="text-button" type="button" id="load-demo">Explore with demo data</button></div></div>
+          <footer class="panel-footer"><span id="table-summary">No applications yet</span><span><span class="local-dot"></span>Private by default</span></footer>
+        </section>
+        <footer class="main-footer"><span>Small steps. New possibilities.</span><button class="text-button" id="privacy-footer-button" type="button">Privacy & backups</button><span>RoleTrail <span aria-hidden="true">·</span> Built for your next chapter.</span></footer>
+      </div>
+    </main>
+  </div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" hidden><span id="toast-message"></span><button id="toast-undo" type="button" hidden>Undo</button><button id="toast-close" type="button" aria-label="Dismiss notification">×</button></div>
+  <dialog id="application-dialog" aria-labelledby="dialog-title">
+    <form id="application-form"><header class="dialog-header"><div><p class="eyebrow">ONE MORE POSSIBILITY</p><h2 id="dialog-title">New application</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Close application editor">×</button></header>
+      <div class="dialog-body"><p class="form-intro">Capture the details now. Your future self will thank you.</p><p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="form-grid"><label>Company <span class="required">*</span><input name="company" required maxlength="160" autocomplete="organization" placeholder="e.g. Northstar Studio"></label><label>Role <span class="required">*</span><input name="role" required maxlength="200" placeholder="e.g. Product Designer"></label></div>
+        <label>Job listing URL<input name="url" type="text" inputmode="url" maxlength="2048" placeholder="https://…"><small>Only http and https links are accepted.</small></label>
+        <div class="form-grid"><label>Stage<select name="status"><option>Wishlist</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label><label>Workplace<select name="workMode"><option>Unspecified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label></div>
+        <div class="form-grid"><label>Location<input name="location" maxlength="200" placeholder="e.g. London, UK"></label><label>Salary / compensation<input name="salary" maxlength="160" placeholder="e.g. $60k–$75k / year"></label></div>
+        <div class="form-grid"><label>Application date<input name="appliedDate" type="date"></label><label>Follow-up date<input name="followUpDate" type="date"><small>Due dates appear in your Follow-ups view.</small></label></div>
+        <label>Contact<input name="contact" maxlength="240" placeholder="Recruiter name, email, or contact details"></label><label>Notes<textarea name="notes" rows="4" maxlength="10000" placeholder="Interview prep, next steps, what excites you about this role…"></textarea></label>
+      </div><footer class="dialog-footer"><button type="button" class="button danger quiet" id="delete-application" hidden>Delete application</button><div class="dialog-footer-actions"><button class="button secondary" type="button" id="cancel-dialog">Cancel</button><button class="button primary" type="submit">Save application <span aria-hidden="true">↗</span></button></div></footer>
+    </form>
+  </dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-header"><h2 id="privacy-title">Your data stays with you.</h2><button class="icon-button" id="close-privacy" type="button" aria-label="Close privacy information">×</button></div><div class="dialog-body privacy-body"><p>RoleTrail stores your applications in this browser's local storage on this device. Application details are not sent to a server. There are no accounts, trackers, analytics, or paid APIs.</p><p><strong>This is not cloud storage.</strong> Another browser or device has a separate list. Private browsing, clearing site data, browser settings, or device loss may remove your applications.</p><p>Use <strong>Backup</strong> to download a JSON file. Use <strong>Import</strong> to restore a backup. Imported records merge with your list; a matching ID is updated only when the imported record is newer.</p><p>CSV exports are for spreadsheets; use JSON backups to preserve all fields for restore. Opening a job listing takes you to that external website.</p><p class="privacy-note">Hosting providers may retain routine web request logs. RoleTrail does not collect application content. Source code is available under the MIT license.</p></div><footer class="dialog-footer"><button class="button primary" id="privacy-done" type="button">Got it</button></footer></dialog>
+  <noscript><div class="noscript-message">RoleTrail needs JavaScript to store and organize your applications. Enable JavaScript in your browser to use the app.</div></noscript>
+</body>
+</html>

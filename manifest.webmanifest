@@ -1,0 +1,1 @@
+{"name":"RoleTrail — Job Application Tracker","short_name":"RoleTrail","description":"A free, private job application tracker. No account required.","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f7f3","theme_color":"#183f35","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
