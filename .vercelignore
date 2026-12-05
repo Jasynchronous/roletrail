@@ -1,0 +1,12 @@
+.git/
+.vercel/
+.env
+.env.*
+node_modules/
+work/
+test-results/
+playwright-report/
+*.log
+server.js
+core.test.js
+README.md

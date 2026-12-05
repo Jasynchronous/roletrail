@@ -2,6 +2,8 @@
 
 A free, open-source job application tracker that keeps your search organized. Record opportunities, track interview stages, and see which applications need a follow-up.
 
+Live site: [roletrail-jasynchronous.vercel.app](https://roletrail-jasynchronous.vercel.app).
+
 **No account, paid API, database, or subscription is required.** RoleTrail uses plain HTML, CSS, and JavaScript.
 
 ## Features
@@ -49,6 +51,8 @@ All asset paths are relative, so the app works under a project path such as `/ro
 ## Deploy on Vercel
 
 Import this repository in Vercel. Choose the **Other** framework preset, no build or install command, and `.` as the output directory. The included `vercel.json` supplies these settings and security headers. No environment variables are required.
+
+The hosted project is connected to this repository's `main` branch, so new pushes deploy automatically. Applications saved at another address remain in that address's browser storage; export a JSON backup there and import it on the live site to move them.
 
 Vercel's Hobby plan is limited to personal, non-commercial use. Review the current [pricing](https://vercel.com/pricing) and [fair-use guidelines](https://vercel.com/docs/limits/fair-use-guidelines) before using the deployment commercially. The MIT software license does not replace your hosting provider's terms.
 
